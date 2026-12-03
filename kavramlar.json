@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "terim": "DNS",
+    "ingilizce": "Domain Name System",
+    "hafta": 3,
+    "tanim": "Alan adını IP adresine çeviriyor. Tarayıcı siteye gitmeden önce DNS'e sorup sunucunun adresini öğreniyor.",
+    "ornek": "Tarayıcı önce kendi önbelleğine bakıyor, adres orada varsa sormasına gerek kalmıyor. Yoksa kök sunucudan başlayıp sırayla soruyor, en son yetkili sunucudan IP adresini alıyor."
+  },
+  {
+    "id": 2,
+    "terim": "Durum kodu",
+    "ingilizce": "HTTP Status Code",
+    "hafta": 3,
+    "tanim": "Sunucunun isteğe cevap verirken döndürdüğü sayı. Mesela 200 gelirse istediğim şey bulundu, 404 (Not Found) gelirse bulunamadı demek.",
+    "ornek": "Ödev 2'de kendi sunucumdan 999 numaralı etkinliği istediğimde 404 döndü, çünkü öyle bir etkinlik yoktu. 2 numaralı etkinliği isteyince 200 döndü ve etkinlik geldi."
+  },
+  {
+    "id": 3,
+    "terim": "Commit",
+    "ingilizce": "Commit",
+    "hafta": 4,
+    "tanim": "Projenin o anki durumunu kaydetmek. Bir nevi zaman günlüğü tutuyor, istediğim kayda geri dönebiliyorum.",
+    "ornek": "Oyunlardaki checkpoint mantığı gibi. Tek farkı, checkpointte en son kayda döneriz, commit'te ise geçmişte kaydettiğimiz herhangi bir ana dönebiliriz."
+  },
+  {
+    "id": 4,
+    "terim": ".gitignore",
+    "ingilizce": "Git Ignore File",
+    "hafta": 4,
+    "tanim": "Git'in takip etmesini istemediğimiz dosya ve klasörleri yazdığımız dosya. Şifre gibi gizli bilgileri ya da gereksiz büyük klasörleri buraya yazıyoruz, böylece commit'e girmiyorlar.",
+    "ornek": "Ödev 2'de içine node_modules/ ve .env yazdım. node_modules çok büyük ve yeniden oluşturulabiliyor, C#'taki bin ve obj klasörleri gibi, silsek de programı etkilemiyor. .env'de ise gizli bilgiler olabiliyor."
+  },
+  {
+    "id": 5,
+    "terim": "Semantik HTML",
+    "ingilizce": "Semantic HTML",
+    "hafta": 5,
+    "tanim": "Sayfayı daha düzenli bir yapıyla kategorize etmek. div çorbasından, yani anlamsız div yığınından uzaklaşıyoruz.",
+    "ornek": "Ödev 2'de üst kısmı header yaptım, menü nav'ın içine girdi, sayfanın asıl içeriği main'e, alt kısım da footer'a geçti."
+  },
+  {
+    "id": 6,
+    "terim": "Flexbox",
+    "ingilizce": "Flexible Box Layout",
+    "hafta": 5,
+    "tanim": "Öğeleri yan yana dizip hizalamayı ayarlıyor.",
+    "ornek": "Ödev 2'de üst bantta logo sola, menü sağa yaslandı ve ikisi dikeyde ortalandı. Dört tür düğmesini de Flexbox ile yan yana dizdim."
+  },
+  {
+    "id": 7,
+    "terim": "Grid",
+    "ingilizce": "CSS Grid Layout",
+    "hafta": 5,
+    "tanim": "Hem satırları hem sütunları olan iki boyutlu yerleşimler için kullanılıyor.",
+    "ornek": "Ödev 2'de kartları Grid ile dizdim. Kartlar en az 260px genişliğinde oluyor ve ekrana kaç tane sığıyorsa o kadar sütun açılıyor."
+  },
+  {
+    "id": 8,
+    "terim": "DOM",
+    "ingilizce": "Document Object Model",
+    "hafta": 6,
+    "tanim": "Tarayıcının HTML'den oluşturduğu ağaç yapısı. JavaScript bu ağaç sayesinde sayfadaki öğelere erişiyor.",
+    "ornek": "Ödev 2'de document.createElement ile article, h2, p ve span öğeleri oluşturdum, içlerine textContent ile yazı koyup append ile karta ekledim."
+  },
+  {
+    "id": 9,
+    "terim": "Katı eşitlik (===)",
+    "ingilizce": "Strict Equality",
+    "hafta": 6,
+    "tanim": "Hem değere hem türe bakarak karşılaştırıyor. == ise karşılaştırmadan önce türleri eşitliyor.",
+    "ornek": "0 == '0' true döndürüyor, çünkü '0' sayıya çevrilince 0 oluyor. 0 === '0' ise false, çünkü biri sayı, biri yazı."
+  },
+  {
+    "id": 10,
+    "terim": "XSS",
+    "ingilizce": "Cross-Site Scripting",
+    "hafta": 6,
+    "tanim": "Kullanıcıdan gelen yazı innerHTML ile sayfaya konunca, içindeki kodun tarayıcıda çalışması.",
+    "ornek": "Biri form alanına <img src='x' onerror='alert(1)'> yazarsa tarayıcı bunu gerçek bir etiket olarak oluşturuyor ve kod çalışıyor. textContent kullanınca düz yazı olarak görünüyor ve çalışmıyor."
+  },
+  {
+    "id": 11,
+    "terim": "JSON",
+    "ingilizce": "JavaScript Object Notation",
+    "hafta": 7,
+    "tanim": "Verileri anahtar ve değer olarak tutan bir metin biçimi. Anahtarlar mutlaka çift tırnak içinde yazılıyor.",
+    "ornek": "Ödev 2'de etkinlikleri etkinlikler.json dosyasında tuttum. Sunucum dosyayı okuyunca JSON.parse ile JavaScript dizisine çeviriyor, gönderirken de JSON.stringify ile tekrar yazıya çeviriyor."
+  },
+  {
+    "id": 12,
+    "terim": "fetch",
+    "ingilizce": "Fetch API",
+    "hafta": 7,
+    "tanim": "JavaScript'ten sunucuya istek gönderip veriyi almaya yarıyor.",
+    "ornek": "Ödev 2'de sayfa açılınca etkinlikler betikteki diziden değil, fetch('/api/etkinlikler') ile kendi sunucumdan geldi."
+  },
+  {
+    "id": 13,
+    "terim": "async/await",
+    "ingilizce": "Async/Await",
+    "hafta": 7,
+    "tanim": "Veri beklerken sayfanın donmaması için kullanılıyor. await, gelen cevabı bekleyip sonra kodun devam etmesini sağlıyor.",
+    "ornek": "Ödev 2'de fetch kullanan fonksiyonu async yaptım ve sunucudan gelen yanıtı await ile bekledim."
+  },
+  {
+    "id": 14,
+    "terim": "Framework",
+    "ingilizce": "Framework",
+    "hafta": 9,
+    "tanim": "Hazır kütüphaneler gibi ama farkı var: kütüphaneyi ben gerektiğinde çağırıyorum, framework'te ise projenin yapısını framework belirliyor ve benim kodumu o çalıştırıyor.",
+    "ornek": "React, Vue ve Angular birer frontend framework. Ödev 3'te bozok.edu.tr'de hiçbir framework izi bulamadım, MDN'de ise Lit kütüphanesinin izlerini gördüm."
+  },
+  {
+    "id": 15,
+    "terim": "Bileşen",
+    "ingilizce": "Component",
+    "hafta": 9,
+    "tanim": "Sayfayı küçük, tekrar kullanılabilir parçalara bölmek. Böylece aynı kodu her seferinde tek tek yeniden yazmak gerekmiyor.",
+    "ornek": "Ödev 2'deki etkinlik kartı gibi: her etkinlik için aynı yapıda bir kart vardı ve hepsini tek bir kartOlustur fonksiyonu üretiyordu."
+  }
+]
