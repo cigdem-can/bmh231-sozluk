@@ -5,7 +5,7 @@
     "ingilizce": "Domain Name System",
     "hafta": 3,
     "tanim": "Alan adını IP adresine çeviriyor. Tarayıcı siteye gitmeden önce DNS'e sorup sunucunun adresini öğreniyor.",
-    "ornek": "Tarayıcı önce kendi önbelleğine bakıyor, adres orada varsa sormasına gerek kalmıyor. Yoksa kök sunucudan başlayıp sırayla soruyor, en son yetkili sunucudan IP adresini alıyor."
+    "ornek": "Tarayıcı önce kendi önbelleğine bakıyor, adres orada varsa sormasına gerek kalmıyor. Yoksa DNS sunucusuna soruyor, o da kök sunucudan başlayıp sırayla soruyor, en son yetkili sunucudan IP adresini alıyor."
   },
   {
     "id": 2,
