@@ -118,5 +118,85 @@
     "hafta": 9,
     "tanim": "Sayfayı küçük, tekrar kullanılabilir parçalara bölmek. Böylece aynı kodu her seferinde tek tek yeniden yazmak gerekmiyor.",
     "ornek": "Ödev 2'deki etkinlik kartı gibi: her etkinlik için aynı yapıda bir kart vardı ve hepsini tek bir kartOlustur fonksiyonu üretiyordu."
+  },
+  {
+    "id": 16,
+    "terim": "CSR",
+    "ingilizce": "Client-Side Rendering",
+    "hafta": 10,
+    "tanim": "Sunucu bize boş gibi bir HTML ve yanında JavaScript dosyalarını yollar, sayfayı asıl oluşturan bizim tarayıcı olur. Bu yüzden sayfa ilk açılırken bir anlığına boş ekran görürüz.",
+    "ornek": "Ödev 2'de kartları document.createElement ile article, h2, p ve span öğelerini JavaScript'le oluşturarak doğrudan tarayıcıda ürettim."
+  },
+  {
+    "id": 17,
+    "terim": "SSR",
+    "ingilizce": "Server-Side Rendering",
+    "hafta": 10,
+    "tanim": "Her istek geldiğinde sunucu sayfayı o an sıfırdan hazırlar, içi dolu HTML olarak bize gönderir. Sayfa kaynağını açtığında içeriğin direkt orada olduğunu görürsün.",
+    "ornek": "Ödev 3'te bozok.edu.tr'de view-source ile \"Papilloma\" kelimesini aradığımda metni doğrudan kaynak kodda buldum; çünkü site ASP.NET ile sayfayı sunucuda hazırlayıp gönderiyor."
+  },
+  {
+    "id": 18,
+    "terim": "SSG",
+    "ingilizce": "Static Site Generation",
+    "hafta": 10,
+    "tanim": "Sayfalar site yayına alınmadan, yani derleme aşamasında bir kez üretilir. Sunucu hiçbir şey hesaplamaz, sadece hazır dosyayı verir. Hem en hızlı hem en ucuz yöntem bu.",
+    "ornek": "Benim kendi sözlük sitem GitHub Pages'te tam olarak buna benziyor. Elle yazdığım için tam bir derleme (SSG) sayılmaz ama mantık aynı: sayfalar önceden hazır bekliyor, sunucu bir şey hesaplamadan direkt dosyayı veriyor."
+  },
+  {
+    "id": 19,
+    "terim": "Hydration",
+    "ingilizce": "Hydration",
+    "hafta": 10,
+    "tanim": "SSR veya SSG ile gelen sayfa ilk başta sadece cansız bir görüntü gibidir. Arkadan JavaScript yüklenince butonlar, tıklamalar vs. çalışır hâle gelir; yani sayfaya can verir.",
+    "ornek": "Bana göre yeni alınmış, kutusundan çıkmış ama henüz elektriği takılmamış bir cihaz gibi. Dışarıdan bakınca ekranı, düğmeleri her şeyi yerli yerinde duruyor ama fişe takıp (JavaScript'i yükleyip) güç vermeden hiçbir tuş işe yaramıyor."
+  },
+  {
+    "id": 20,
+    "terim": "Meta-framework",
+    "ingilizce": "Meta-framework",
+    "hafta": 10,
+    "tanim": "React ya da Vue gibi araçların üstüne kurulan hazır bir katman. Sayfa yönlendirme, SSR/SSG gibi uğraştırıcı işleri kutudan hazır çıkarır (Next.js, Nuxt gibi).",
+    "ornek": "Ödev 3'te MDN'de _next aradığımda Next.js izi değil, \"Interaction to Next Paint\" bağlantısı çıktı ve sitenin Lit kullandığını gördüm; zaten Next.js'in kendisi bir meta-framework."
+  },
+  {
+    "id": 21,
+    "terim": "Backend",
+    "ingilizce": "Backend",
+    "hafta": 11,
+    "tanim": "İşin kullanıcının görmediği, sunucu tarafı. Kimlik doğrulama, veri kontrolü ve veritabanı işlerini hep burada yaparız. Çünkü tarayıcıdaki kod F12 ile açılıp kolayca kurcalanabilir.",
+    "ornek": "İŞKUR Gençlik Programı için planladığım yoklama uygulamasında hile kontrolü mecbur sunucu tarafında olacak. Tarayıcıda ya da istemci tarafında bırakırsan F12 ile veya sahte konum/istekle anında manipüle edilir; doğrulamanın tek güvenli yeri backend."
+  },
+  {
+    "id": 22,
+    "terim": "Yönlendirme",
+    "ingilizce": "Routing",
+    "hafta": 11,
+    "tanim": "Gelen isteğin adresine bakıp onu doğru fonksiyona/işleve paslamak. Mesela GET /api/kavramlar isteği geldiğinde bunu \"kavramları listele\" işlevine yönlendirmek gibi.",
+    "ornek": "Ödev 2'de kendi sunucumda /api/etkinlikler/2 isteği attığımda 200, /api/etkinlikler/999 istediğimde ise 404 döndü. Sunucu adresteki sayıya bakıp isteği doğru işleve yönlendiriyordu."
+  },
+  {
+    "id": 23,
+    "terim": "Ara katman",
+    "ingilizce": "Middleware",
+    "hafta": 11,
+    "tanim": "Her istekte asıl işe geçmeden önce çalışan ortak kontrol adımı. Oturum açık mı diye bakmak ya da log tutmak gibi. Binanın girişindeki güvenlik noktası gibi düşün.",
+    "ornek": "Bizim üniversitedeki (Bilgi İşlem) süreçler gibi düşünebilirsin; bir talep ya da yazı asıl birime veya işleme gitmeden önce mutlaka EBYS üzerinden bir ön kontrolden/onaydan geçiyor. İstek asıl koda ulaşmadan araya giren kontrol noktası tam olarak bu."
+  },
+  {
+    "id": 24,
+    "terim": "MVC",
+    "ingilizce": "Model-View-Controller",
+    "hafta": 11,
+    "tanim": "Kodu temiz tutmak için üçe böldüğümüz yapı. Model veriyi tutar, View kullanıcının gördüğü ekranı halleder, Controller da isteği alıp bu ikisi arasındaki trafiği yönetir.",
+    "ornek": "NDP Hafta 7'de ASP.NET Core MVC ile yaptığım KargoMvc uygulamasında kargo bilgileri modelde, kullanıcının gördüğü sayfalar view'larda duruyordu, gelen istekleri de controller karşılayıp hangi sayfanın gösterileceğine karar veriyordu."
+  },
+  {
+    "id": 25,
+    "terim": "ORM",
+    "ingilizce": "Object-Relational Mapping",
+    "hafta": 11,
+    "tanim": "Veritabanı tablolarını kodun içindeki nesneler gibi kullanmamızı sağlayan araç. Oturup uzun uzun SQL yazmak yerine kendi dilimizle çağırıyoruz, ORM arka planda onu SQL'e çeviriyor (bizim .NET tarafındaki Entity Framework gibi).",
+    "ornek": "VTYS 3. hafta pekiştirme ödevinde (VTYS.Hafta3.UniversiteOrm) .NET 10 ve Entity Framework Core kullanırken bizzat gördüm ve kullandım. SQL sorgularını elle yazmak yerine C# tarafında LINQ ile yazdım, arka planda SQL'e çeviren ORM oldu."
   }
 ]
