@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BMH231 Web Programlama dersi için hazırlanan kavram sözlüğü.">
   <title>BMH231 Kavram Sözlüğü – Çiğdem CAN</title>
   <link rel="stylesheet" href="stil.css">
+  <script src="betik.js" defer></script>
 </head>
+
 <body>
 
   <header>
@@ -34,48 +37,10 @@
     </div>
   </div>
 
-  <main class="kart-listesi">
-    <article class="kart">
-      <h2>DNS <span class="ingilizce">Domain Name System</span></h2>
-      <p class="etiket">Hafta 3</p>
-      <p>Alan adını IP adresine çeviriyor. Tarayıcı siteye gitmeden önce DNS'e sorup sunucunun adresini öğreniyor.</p>
-      <p class="ornek"><strong>Örnek:</strong> Tarayıcı önce kendi önbelleğine bakıyor, adres orada varsa sormasına gerek kalmıyor. Yoksa DNS sunucusuna soruyor, o da kök sunucudan başlayıp sırayla soruyor, en son yetkili sunucudan IP adresini alıyor.</p>
-    </article>
+  <p id="durum" class="durum" aria-live="polite"></p>
 
-    <article class="kart">
-      <h2>.gitignore <span class="ingilizce">Git Ignore File</span></h2>
-      <p class="etiket">Hafta 4</p>
-      <p>Git'in takip etmesini istemediğimiz dosya ve klasörleri yazdığımız dosya. Şifre gibi gizli bilgileri ya da gereksiz büyük klasörleri buraya yazıyoruz, böylece commit'e girmiyorlar.</p>
-      <p class="ornek"><strong>Örnek:</strong> Ödev 2'de içine node_modules/ ve .env yazdım. node_modules çok büyük ve yeniden oluşturulabiliyor, C#'taki bin ve obj klasörleri gibi, silsek de programı etkilemiyor. .env'de ise gizli bilgiler olabiliyor.</p>
-    </article>
-
-    <article class="kart">
-      <h2>Semantik HTML <span class="ingilizce">Semantic HTML</span></h2>
-      <p class="etiket">Hafta 5</p>
-      <p>Sayfayı daha düzenli bir yapıyla kategorize etmek. div çorbasından, yani anlamsız div yığınından uzaklaşıyoruz.</p>
-      <p class="ornek"><strong>Örnek:</strong> Ödev 2'de üst kısmı header yaptım, menü nav'ın içine girdi, sayfanın asıl içeriği main'e, alt kısım da footer'a geçti.</p>
-    </article>
-
-    <article class="kart">
-      <h2>DOM <span class="ingilizce">Document Object Model</span></h2>
-      <p class="etiket">Hafta 6</p>
-      <p>Tarayıcının HTML'den oluşturduğu ağaç yapısı. JavaScript bu ağaç sayesinde sayfadaki öğelere erişiyor.</p>
-      <p class="ornek"><strong>Örnek:</strong> Ödev 2'de document.createElement ile article, h2, p ve span öğeleri oluşturdum, içlerine textContent ile yazı koyup append ile karta ekledim.</p>
-    </article>
-
-    <article class="kart">
-      <h2>JSON <span class="ingilizce">JavaScript Object Notation</span></h2>
-      <p class="etiket">Hafta 7</p>
-      <p>Verileri anahtar ve değer olarak tutan bir metin biçimi. Anahtarlar mutlaka çift tırnak içinde yazılıyor.</p>
-      <p class="ornek"><strong>Örnek:</strong> Ödev 2'de etkinlikleri etkinlikler.json dosyasında tuttum. Sunucum dosyayı okuyunca JSON.parse ile JavaScript dizisine çeviriyor, gönderirken de JSON.stringify ile tekrar yazıya çeviriyor.</p>
-    </article>
-
-    <article class="kart">
-      <h2>Bileşen <span class="ingilizce">Component</span></h2>
-      <p class="etiket">Hafta 9</p>
-      <p>Sayfayı küçük, tekrar kullanılabilir parçalara bölmek. Böylece aynı kodu her seferinde tek tek yeniden yazmak gerekmiyor.</p>
-      <p class="ornek"><strong>Örnek:</strong> Ödev 2'deki etkinlik kartı gibi: her etkinlik için aynı yapıda bir kart vardı ve hepsini tek bir kartOlustur fonksiyonu üretiyordu.</p>
-    </article>
+  <main>
+    <div id="kartlar" class="kart-listesi"></div>
   </main>
 
   <footer>
@@ -83,4 +48,5 @@
   </footer>
 
 </body>
+
 </html>

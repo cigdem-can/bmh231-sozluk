@@ -102,3 +102,14 @@ button.aktif {
     font-size: 0.9rem;
     max-width: 100%;
 }
+
+.durum {
+    margin: 0 0 12px 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.durum.hata {
+    color: #b00020;
+    font-weight: bold;
+}
