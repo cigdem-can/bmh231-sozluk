@@ -3,6 +3,7 @@
 // Sayfadaki öğeleri seçiyorum
 const kartlarKutusu = document.querySelector("#kartlar");
 const durum = document.querySelector("#durum");
+const aramaKutusu = document.querySelector("#arama");
 
 // Durum (state): kavramlar.json'dan gelen bütün kavramlar
 let kavramlar = [];
@@ -42,6 +43,25 @@ function kartlariCiz(liste) {
     }
 }
 
+// Arama kutusuna göre listeyi süzer, kartları ve durum satırını günceller
+function listeyiGuncelle() {
+    const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr");
+
+    const sonuc = kavramlar.filter((kavram) => {
+        const terim = kavram.terim.toLocaleLowerCase("tr");
+        const tanim = kavram.tanim.toLocaleLowerCase("tr");
+        return terim.includes(aranan) || tanim.includes(aranan);
+    });
+
+    kartlariCiz(sonuc);
+
+    if (sonuc.length === 0) {
+        durum.textContent = "Aramanıza uygun kavram yok.";
+    } else {
+        durum.textContent = `${sonuc.length} kavram gösteriliyor`;
+    }
+}
+
 // kavramlar.json dosyasını çekip kartları çizer
 async function kavramlariYukle() {
     durum.textContent = "Kavramlar yükleniyor...";
@@ -51,12 +71,14 @@ async function kavramlariYukle() {
             throw new Error("HTTP " + yanit.status);
         }
         kavramlar = await yanit.json();
-        kartlariCiz(kavramlar);
-        durum.textContent = `${kavramlar.length} kavram gösteriliyor`;
+        listeyiGuncelle();
     } catch (hata) {
         durum.textContent = "Kavramlar yüklenemedi: " + hata.message;
         durum.classList.add("hata");
     }
 }
+
+// Kutuya her yazıldığında liste yeniden süzülüyor
+aramaKutusu.addEventListener("input", listeyiGuncelle);
 
 kavramlariYukle();
