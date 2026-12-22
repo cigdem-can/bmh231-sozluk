@@ -4,9 +4,11 @@
 const kartlarKutusu = document.querySelector("#kartlar");
 const durum = document.querySelector("#durum");
 const aramaKutusu = document.querySelector("#arama");
+const haftaDugmeleri = document.querySelectorAll(".hafta-dugmeleri button");
 
-// Durum (state): kavramlar.json'dan gelen bütün kavramlar
-let kavramlar = [];
+// Durum (state)
+let kavramlar = [];   // kavramlar.json'dan gelen bütün kavramlar
+let seciliHafta = 0;  // 0 = Tümü
 
 // Verilen listedeki her kavram için bir kart oluşturur
 function kartlariCiz(liste) {
@@ -43,14 +45,19 @@ function kartlariCiz(liste) {
     }
 }
 
-// Arama kutusuna göre listeyi süzer, kartları ve durum satırını günceller
+// Seçili haftaya ve arama kutusuna göre listeyi süzer,
+// kartları ve durum satırını günceller
 function listeyiGuncelle() {
     const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr");
 
     const sonuc = kavramlar.filter((kavram) => {
+        const haftaUyuyor = seciliHafta === 0 || kavram.hafta === seciliHafta;
+
         const terim = kavram.terim.toLocaleLowerCase("tr");
         const tanim = kavram.tanim.toLocaleLowerCase("tr");
-        return terim.includes(aranan) || tanim.includes(aranan);
+        const aramaUyuyor = terim.includes(aranan) || tanim.includes(aranan);
+
+        return haftaUyuyor && aramaUyuyor;
     });
 
     kartlariCiz(sonuc);
@@ -80,5 +87,25 @@ async function kavramlariYukle() {
 
 // Kutuya her yazıldığında liste yeniden süzülüyor
 aramaKutusu.addEventListener("input", listeyiGuncelle);
+
+// Hafta düğmeleri
+for (const dugme of haftaDugmeleri) {
+    dugme.addEventListener("click", () => {
+        if (dugme.textContent === "Tümü") {
+            seciliHafta = 0;
+        } else {
+            // "Hafta 7" -> ["Hafta", "7"] -> 7
+            seciliHafta = Number(dugme.textContent.split(" ")[1]);
+        }
+
+        // Seçili düğmeyi belli etmek için aktif sınıfını taşıyorum
+        for (const d of haftaDugmeleri) {
+            d.classList.remove("aktif");
+        }
+        dugme.classList.add("aktif");
+
+        listeyiGuncelle();
+    });
+}
 
 kavramlariYukle();
