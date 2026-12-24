@@ -5,6 +5,7 @@ const kartlarKutusu = document.querySelector("#kartlar");
 const durum = document.querySelector("#durum");
 const aramaKutusu = document.querySelector("#arama");
 const haftaDugmeleri = document.querySelectorAll(".hafta-dugmeleri button");
+const temaDugmesi = document.querySelector("#tema-dugmesi");
 
 // Durum (state)
 let kavramlar = [];   // kavramlar.json'dan gelen bütün kavramlar
@@ -107,5 +108,11 @@ for (const dugme of haftaDugmeleri) {
         listeyiGuncelle();
     });
 }
+
+// Tema düğmesi: body'ye koyu sınıfını ekleyip kaldırıyor
+temaDugmesi.addEventListener("click", () => {
+    const koyuMu = document.body.classList.toggle("koyu");
+    temaDugmesi.textContent = koyuMu ? "Açık tema" : "Koyu tema";
+});
 
 kavramlariYukle();

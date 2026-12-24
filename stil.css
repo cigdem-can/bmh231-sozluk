@@ -113,3 +113,53 @@ button.aktif {
     color: #b00020;
     font-weight: bold;
 }
+
+/* Koyu tema: body'ye koyu sınıfı eklenince bu kurallar geçerli oluyor */
+
+body.koyu {
+    background-color: #13202b;
+    color: #e6ecf1;
+}
+
+body.koyu .kart {
+    background-color: #1c2b38;
+    border-color: #2f4252;
+    box-shadow: none;
+}
+
+body.koyu .ingilizce,
+body.koyu .durum {
+    color: #b8c4ce;
+}
+
+body.koyu .etiket {
+    background-color: #24405f;
+    color: #cfe2ff;
+}
+
+body.koyu .ornek {
+    background-color: #16242f;
+    border-left-color: #6ea8ff;
+}
+
+body.koyu button,
+body.koyu #arama {
+    background-color: #1c2b38;
+    color: #e6ecf1;
+    border-color: #2f4252;
+}
+
+body.koyu button:hover {
+    background-color: #24405f;
+    border-color: #6ea8ff;
+}
+
+body.koyu button.aktif {
+    background-color: #6ea8ff;
+    color: #0b1620;
+    border-color: #6ea8ff;
+}
+
+body.koyu .durum.hata {
+    color: #ff8a9a;
+}
