@@ -49,13 +49,13 @@ function kartlariCiz(liste) {
 // Seçili haftaya ve arama kutusuna göre listeyi süzer,
 // kartları ve durum satırını günceller
 function listeyiGuncelle() {
-    const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr");
+    const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr").replaceAll("ı", "i");
 
     const sonuc = kavramlar.filter((kavram) => {
         const haftaUyuyor = seciliHafta === 0 || kavram.hafta === seciliHafta;
 
-        const terim = kavram.terim.toLocaleLowerCase("tr");
-        const tanim = kavram.tanim.toLocaleLowerCase("tr");
+        const terim = kavram.terim.toLocaleLowerCase("tr").replaceAll("ı", "i");
+        const tanim = kavram.tanim.toLocaleLowerCase("tr").replaceAll("ı", "i");
         const aramaUyuyor = terim.includes(aranan) || tanim.includes(aranan);
 
         return haftaUyuyor && aramaUyuyor;
