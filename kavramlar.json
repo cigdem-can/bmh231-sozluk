@@ -12,7 +12,7 @@
     "terim": "Durum kodu",
     "ingilizce": "HTTP Status Code",
     "hafta": 3,
-    "tanim": "Sunucunun isteğe cevap verirken döndürdüğü sayı. Mesela 200 gelirse istediğim şey bulundu, 404 (Not Found) gelirse bulunamadı demek.",
+    "tanim": "Sunucunun isteğe cevap verirken döndürdüğü sayı. Misal 200 gelirse istek başarılı olmuş, istediğim şey geldi; 404 (Not Found) gelirse aradığım şey bulunamadı demek.",
     "ornek": "Ödev 2'de kendi sunucumdan 999 numaralı etkinliği istediğimde 404 döndü, çünkü öyle bir etkinlik yoktu. 2 numaralı etkinliği isteyince 200 döndü ve etkinlik geldi."
   },
   {
@@ -29,14 +29,14 @@
     "ingilizce": "Git Ignore File",
     "hafta": 4,
     "tanim": "Git'in takip etmesini istemediğimiz dosya ve klasörleri yazdığımız dosya. Şifre gibi gizli bilgileri ya da gereksiz büyük klasörleri buraya yazıyoruz, böylece commit'e girmiyorlar.",
-    "ornek": "Ödev 2'de içine node_modules/ ve .env yazdım. node_modules çok büyük ve yeniden oluşturulabiliyor, C#'taki bin ve obj klasörleri gibi, silsek de programı etkilemiyor. .env'de ise gizli bilgiler olabiliyor."
+    "ornek": "Ödev 2'de içine node_modules/ ve .env yazdım. node_modules çok büyük ve npm install ile her zaman yeniden kurulabiliyor, C#'taki bin ve obj klasörleri gibi. .env'de ise şifre gibi gizli bilgiler olabiliyor, bunların GitHub'a gitmemesi gerekiyor."
   },
   {
     "id": 5,
     "terim": "Semantik HTML",
     "ingilizce": "Semantic HTML",
     "hafta": 5,
-    "tanim": "Sayfayı daha düzenli bir yapıyla kategorize etmek. div çorbasından, yani anlamsız div yığınından uzaklaşıyoruz.",
+    "tanim": "Etiketleri görünüşlerine göre değil, anlamlarına göre seçmek. header, nav, main, article, footer gibi etiketler o parçanın ne olduğunu söylüyor; böylece hem ekran okuyucular hem arama motorları sayfanın yapısını anlayabiliyor. Anlamsız div yığınından, yani div çorbasından uzaklaşmış oluyoruz.",
     "ornek": "Ödev 2'de üst kısmı header yaptım, menü nav'ın içine girdi, sayfanın asıl içeriği main'e, alt kısım da footer'a geçti."
   },
   {
@@ -44,7 +44,7 @@
     "terim": "Flexbox",
     "ingilizce": "Flexible Box Layout",
     "hafta": 5,
-    "tanim": "Öğeleri yan yana dizip hizalamayı ayarlıyor.",
+    "tanim": "Öğeleri tek bir yönde, ya bir satırda yan yana ya da bir sütunda alt alta dizip aralarındaki boşluğu ve hizalamayı ayarlamaya yarıyor. Tek boyutlu bir yerleşim yöntemi.",
     "ornek": "Ödev 2'de üst bantta logo sola, menü sağa yaslandı ve ikisi dikeyde ortalandı. Dört tür düğmesini de Flexbox ile yan yana dizdim."
   },
   {
@@ -76,7 +76,7 @@
     "terim": "XSS",
     "ingilizce": "Cross-Site Scripting",
     "hafta": 6,
-    "tanim": "Kullanıcıdan gelen yazı innerHTML ile sayfaya konunca, içindeki kodun tarayıcıda çalışması.",
+    "tanim": "Kötü niyetli birinin sayfaya kendi kodunu sokup bu kodu başkalarının tarayıcısında çalıştırması. En sık yolu, kullanıcıdan gelen yazının kontrol edilmeden innerHTML ile sayfaya konması.",
     "ornek": "Biri form alanına <img src='x' onerror='alert(1)'> yazarsa tarayıcı bunu gerçek bir etiket olarak oluşturuyor ve kod çalışıyor. textContent kullanınca düz yazı olarak görünüyor ve çalışmıyor."
   },
   {
@@ -100,7 +100,7 @@
     "terim": "async/await",
     "ingilizce": "Async/Await",
     "hafta": 7,
-    "tanim": "Veri beklerken sayfanın donmaması için kullanılıyor. await, gelen cevabı bekleyip sonra kodun devam etmesini sağlıyor.",
+    "tanim": "Asenkron kodu, yani sonucu sonradan gelen işleri, yukarıdan aşağı sırayla okunur şekilde yazmamı sağlıyor. await, Promise sonuçlanana kadar sadece içinde bulunduğu fonksiyonu bekletiyor; sayfa bu sırada donmuyor, tıklamalara cevap vermeye devam ediyor.",
     "ornek": "Ödev 2'de fetch kullanan fonksiyonu async yaptım ve sunucudan gelen yanıtı await ile bekledim."
   },
   {
@@ -116,7 +116,7 @@
     "terim": "Bileşen",
     "ingilizce": "Component",
     "hafta": 9,
-    "tanim": "Sayfayı küçük, tekrar kullanılabilir parçalara bölmek. Böylece aynı kodu her seferinde tek tek yeniden yazmak gerekmiyor.",
+    "tanim": "Kendi görünümü, verisi ve davranışı olan, tekrar tekrar kullanılabilen küçük arayüz parçası. Sayfayı bu parçalara bölünce aynı kodu her seferinde baştan yazmam gerekmiyor.",
     "ornek": "Ödev 2'deki etkinlik kartı gibi: her etkinlik için aynı yapıda bir kart vardı ve hepsini tek bir kartOlustur fonksiyonu üretiyordu."
   },
   {
@@ -125,7 +125,7 @@
     "ingilizce": "Client-Side Rendering",
     "hafta": 10,
     "tanim": "Sunucu bize boş gibi bir HTML ve yanında JavaScript dosyalarını yollar, sayfayı asıl oluşturan bizim tarayıcı olur. Bu yüzden sayfa ilk açılırken bir anlığına boş ekran görürüz.",
-    "ornek": "Ödev 2'de kartları document.createElement ile article, h2, p ve span öğelerini JavaScript'le oluşturarak doğrudan tarayıcıda ürettim."
+    "ornek": "Bu sözlük artık böyle çalışıyor. Ctrl+U ile sayfa kaynağına bakınca main'in içinde sadece boş bir div görünüyor; kartları tarayıcı, betik.js ile kavramlar.json'dan kendisi üretiyor."
   },
   {
     "id": 17,
@@ -141,7 +141,7 @@
     "ingilizce": "Static Site Generation",
     "hafta": 10,
     "tanim": "Sayfalar site yayına alınmadan, yani derleme aşamasında bir kez üretilir. Sunucu hiçbir şey hesaplamaz, sadece hazır dosyayı verir. Hem en hızlı hem en ucuz yöntem bu.",
-    "ornek": "Benim kendi sözlük sitem GitHub Pages'te tam olarak buna benziyor. Elle yazdığım için tam bir derleme (SSG) sayılmaz ama mantık aynı: sayfalar önceden hazır bekliyor, sunucu bir şey hesaplamadan direkt dosyayı veriyor."
+    "ornek": "Ödev 4'teki sözlüğüm buna benziyordu: kartları elle yazdığım için sayfa GitHub Pages'te hazır bekliyordu ve sunucu bir şey hesaplamadan dosyayı veriyordu. Derleme aracı kullanmadığım için tam bir SSG sayılmazdı. Final projesinde kartlar tarayıcıda üretilmeye başlayınca site CSR'ye döndü."
   },
   {
     "id": 19,
@@ -157,7 +157,7 @@
     "ingilizce": "Meta-framework",
     "hafta": 10,
     "tanim": "React ya da Vue gibi araçların üstüne kurulan hazır bir katman. Sayfa yönlendirme, SSR/SSG gibi uğraştırıcı işleri kutudan hazır çıkarır (Next.js, Nuxt gibi).",
-    "ornek": "Ödev 3'te MDN'de _next aradığımda Next.js izi değil, \"Interaction to Next Paint\" bağlantısı çıktı ve sitenin Lit kullandığını gördüm; zaten Next.js'in kendisi bir meta-framework."
+    "ornek": "React'in üstüne kurulan Next.js ve Vue'nun üstüne kurulan Nuxt birer meta-framework. Ödev 3'te MDN'de _next diye aradığımda Next.js izi bulamamıştım, çıkan sonuç sadece 'Interaction to Next Paint' bağlantısıydı."
   },
   {
     "id": 21,
@@ -172,7 +172,7 @@
     "terim": "Yönlendirme",
     "ingilizce": "Routing",
     "hafta": 11,
-    "tanim": "Gelen isteğin adresine bakıp onu doğru fonksiyona/işleve paslamak. Mesela GET /api/kavramlar isteği geldiğinde bunu \"kavramları listele\" işlevine yönlendirmek gibi.",
+    "tanim": "Gelen isteğin adresine bakıp onu doğru fonksiyona/işleve paslamak. Misal GET /api/kavramlar isteği geldiğinde bunu \"kavramları listele\" işlevine yönlendirmek gibi.",
     "ornek": "Ödev 2'de kendi sunucumda /api/etkinlikler/2 isteği attığımda 200, /api/etkinlikler/999 istediğimde ise 404 döndü. Sunucu adresteki sayıya bakıp isteği doğru işleve yönlendiriyordu."
   },
   {
@@ -198,5 +198,53 @@
     "hafta": 11,
     "tanim": "Veritabanı tablolarını kodun içindeki nesneler gibi kullanmamızı sağlayan araç. Oturup uzun uzun SQL yazmak yerine kendi dilimizle çağırıyoruz, ORM arka planda onu SQL'e çeviriyor (bizim .NET tarafındaki Entity Framework gibi).",
     "ornek": "VTYS 3. hafta pekiştirme ödevinde (VTYS.Hafta3.UniversiteOrm) .NET 10 ve Entity Framework Core kullanırken bizzat gördüm ve kullandım. SQL sorgularını elle yazmak yerine C# tarafında LINQ ile yazdım, arka planda SQL'e çeviren ORM oldu."
+  },
+  {
+    "id": 26,
+    "terim": "VTYS",
+    "ingilizce": "Database Management System",
+    "hafta": 12,
+    "tanim": "Veritabanını yöneten yazılım. Veriyi düzenli bir şekilde saklıyor, sorguları çalıştırıyor, aynı anda gelen istekleri birbirine karıştırmıyor, kimin neyi görebileceğini kontrol ediyor ve yedek alıyor. Bana göre kilerdeki raflar değil, kilerin sorumlusu.",
+    "ornek": "VTYS dersindeki bütün ödevlerimi SQL Server'da yaptım, SQL Server da bir VTYS. Benim sözlüğümde veritabanı yok, kavramlar tek bir JSON dosyasında duruyor. 31 kavram için bu yetiyor ama herkes kendi kavramını eklemeye başlasa aynı dosyaya aynı anda yazmaya çalışırlar ve biri ötekinin eklediğini silebilir."
+  },
+  {
+    "id": 27,
+    "terim": "Birincil anahtar",
+    "ingilizce": "Primary Key",
+    "hafta": 12,
+    "tanim": "Tablodaki her satırı tek başına tanımlayan, iki satırda aynı olamayan sütun. Bir kaydı ararken 'hangisi?' sorusunun cevabı bu sütun oluyor.",
+    "ornek": "Sözlüğümdeki id alanı birincil anahtar gibi çalışıyor, her kavramın id'si farklı. Öğrenci numaram da aslında benim birincil anahtarım: okulda benimle aynı adda biri olabilir ama aynı numarada ikinci bir öğrenci olamaz."
+  },
+  {
+    "id": 28,
+    "terim": "Yabancı anahtar",
+    "ingilizce": "Foreign Key",
+    "hafta": 12,
+    "tanim": "Başka bir tablonun birincil anahtarını gösteren sütun. Tabloları birbirine bu sütun bağlıyor, ilişkisel veritabanı adı da buradan geliyor.",
+    "ornek": "VTYS ödevindeki Denizciler, Tekneler ve Rezervasyonlar tablolarında Rezervasyonlar tablosu denizcinin ve teknenin bütün bilgilerini tekrar yazmıyordu, sadece ikisinin numarasını tutuyordu. Bu iki sütun, diğer iki tablonun birincil anahtarlarını gösteren yabancı anahtarlardı."
+  },
+  {
+    "id": 29,
+    "terim": "SQL",
+    "ingilizce": "Structured Query Language",
+    "hafta": 12,
+    "tanim": "İlişkisel veritabanlarıyla konuşurken kullandığımız ortak dil. Dört temel işi var: SELECT ile okuma, INSERT ile ekleme, UPDATE ile güncelleme, DELETE ile silme. Bu dördüne kısaca CRUD deniyor.",
+    "ornek": "SELECT terim FROM kavramlar WHERE hafta = 7 sorgusu neredeyse cümle gibi okunuyor: kavramlardan haftası 7 olanların terimini seç. Benim sözlüğümde aynı işi JavaScript'te filter ile hafta düğmeleri yapıyor."
+  },
+  {
+    "id": 30,
+    "terim": "NoSQL",
+    "ingilizce": "Not only SQL",
+    "hafta": 12,
+    "tanim": "Veriyi tablo yerine belge, anahtar-değer ya da çizge gibi başka şekillerde saklayan veritabanlarının ortak adı. Çoğunda önceden belirlenmiş bir şema yok, her kayıt farklı alanlara sahip olabiliyor. İlişkisel veritabanının daha iyisi değil, farklı bir ihtiyaç için farklı bir araç.",
+    "ornek": "Sözlüğümdeki her kavram, MongoDB gibi bir belge (doküman) veritabanındaki bir kayda çok benziyor, çünkü orada da kayıtlar JSON'a benzeyen belgeler olarak tutuluyor. Redis ise anahtar-değer türünde ve genelde önbellek ya da oturum bilgisi için kullanılıyor."
+  },
+  {
+    "id": 31,
+    "terim": "SQL enjeksiyonu",
+    "ingilizce": "SQL Injection",
+    "hafta": 12,
+    "tanim": "Kullanıcının yazdığı metin kontrol edilmeden SQL cümlesinin içine eklenince, o metnin sorgunun anlamını değiştirmesi. Bu yolla başka kayıtlar okunabiliyor, hatta silinebiliyor. Çözümü, girdiyi sorguya elle yapıştırmak yerine parametreli sorgu ya da ORM kullanmak.",
+    "ornek": "Benim sözlüğümde veritabanı yok, arama tarayıcıda filter ile yapılıyor, yani burada bu risk yok. Ama arama kutusuna yazılan metin olduğu gibi bir SQL cümlesine eklenseydi, biri kutuya ' OR 1=1 -- yazıp koşulu hep doğru yaparak bütün kayıtları getirebilirdi. Bana XSS'i hatırlatıyor: ikisinde de kullanıcının yazdığı metin kod gibi çalışıyor."
   }
 ]
